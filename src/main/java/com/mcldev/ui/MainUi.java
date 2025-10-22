@@ -1,5 +1,7 @@
 package com.mcldev.ui;
 
+import atlantafx.base.theme.PrimerDark;
+import atlantafx.base.theme.PrimerLight;
 import com.jthemedetecor.OsThemeDetector;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -21,9 +23,14 @@ public class MainUi extends Application {
         var url = getClass().getResource("/ui/main-ui-view.fxml");
         System.out.println("FXML URL = " + url); // Debugging
 
+        //set theme
         final OsThemeDetector detector = OsThemeDetector.getDetector();
         final boolean isDarkThemeUsed = detector.isDark();
+        if (isDarkThemeUsed) Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
+        else Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
         System.out.println("Darktheme status: " + isDarkThemeUsed);
+
+        //set window
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/ui/main-ui-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 320, 240);
         stage.setTitle("Hello!");

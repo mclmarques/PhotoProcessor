@@ -3,6 +3,7 @@ module PhotoProcessor.main {
     requires javafx.fxml;
     requires javafx.graphics;
     requires com.jthemedetector;
+    requires atlantafx.base;
 
     opens com.mcldev.ui;
     exports com.mcldev;
