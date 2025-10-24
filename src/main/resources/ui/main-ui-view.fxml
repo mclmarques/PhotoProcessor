@@ -15,41 +15,41 @@
 
 <SplitPane dividerPositions="0.5" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="624.0" prefWidth="1052.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
   <items>
-      <VBox prefHeight="621.0" prefWidth="522.0" spacing="16.0">
+      <VBox id="leftPane" prefHeight="621.0" prefWidth="522.0" spacing="16.0">
          <children>
-            <HBox maxWidth="1.7976931348623157E308" prefHeight="7.0" prefWidth="506.0" spacing="8.0">
+            <HBox id="topMenuHBox" maxWidth="1.7976931348623157E308" prefHeight="7.0" prefWidth="506.0" spacing="8.0">
                <children>
-                  <ComboBox id="dropDownScript" maxWidth="1.7976931348623157E308" prefWidth="150.0" HBox.hgrow="ALWAYS">
+                  <ComboBox id="ScriptsComboBox" maxWidth="1.7976931348623157E308" prefWidth="150.0" HBox.hgrow="ALWAYS">
                      <HBox.margin>
                         <Insets />
                      </HBox.margin>
                   </ComboBox>
-                  <Button mnemonicParsing="false" text="Button" />
-                  <Button mnemonicParsing="false" text="Button" />
+                  <Button id="addScriptBtn" mnemonicParsing="false" text="Add" />
+                  <Button id="manageScriptsBtn" mnemonicParsing="false" text="Manage" />
                </children>
                <VBox.margin>
                   <Insets />
                </VBox.margin>
             </HBox>
-            <HBox prefHeight="210.0" prefWidth="506.0" spacing="8.0">
+            <HBox id="description&amp;FoldersHbox" prefHeight="210.0" prefWidth="506.0" spacing="8.0">
                <children>
-                  <TextArea prefHeight="210.0" prefWidth="281.0" />
-                  <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="210.0" prefWidth="216.0" spacing="16.0" HBox.hgrow="ALWAYS">
+                  <TextArea id="scriptDescriptionTextArea" prefHeight="210.0" prefWidth="281.0" />
+                  <VBox id="buttonsVbox" alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="210.0" prefWidth="216.0" spacing="16.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Button" VBox.vgrow="ALWAYS" />
-                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Button" VBox.vgrow="ALWAYS" />
+                        <Button id="outputFolderBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Output folder" VBox.vgrow="ALWAYS" />
+                        <Button id="faultFolderBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Fault folder" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                </children>
             </HBox>
             <Separator prefWidth="200.0" />
-            <HBox maxWidth="1.7976931348623157E308" prefHeight="210.0" prefWidth="506.0" spacing="8.0" VBox.vgrow="ALWAYS">
+            <HBox id="systemHbox" maxWidth="1.7976931348623157E308" prefHeight="210.0" prefWidth="506.0" spacing="8.0" VBox.vgrow="ALWAYS">
                <children>
-                  <TextArea prefHeight="210.0" prefWidth="281.0" />
-                  <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="210.0" prefWidth="216.0" spacing="16.0" HBox.hgrow="ALWAYS">
+                  <TextArea id="SystemDescriptionTextArea" prefHeight="210.0" prefWidth="281.0" />
+                  <VBox id="SystemButtonsVBox" alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="210.0" prefWidth="216.0" spacing="16.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Button" VBox.vgrow="ALWAYS" />
-                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Button" VBox.vgrow="ALWAYS" />
+                        <Button id="themeBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Change Theme" VBox.vgrow="ALWAYS" />
+                        <Button id="settingsBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Settings" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                </children>
@@ -59,19 +59,19 @@
             <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
          </padding>
       </VBox>
-      <VBox alignment="TOP_CENTER" prefHeight="621.0" prefWidth="521.0" spacing="16.0">
+      <VBox id="rightPane" alignment="TOP_CENTER" prefHeight="621.0" prefWidth="521.0" spacing="16.0">
          <children>
-            <ScrollPane prefHeight="569.0" prefWidth="522.0">
+            <ScrollPane id="mediaScrollPane" prefHeight="569.0" prefWidth="522.0" VBox.vgrow="ALWAYS">
                <content>
-                  <TilePane prefHeight="200.0" prefWidth="200.0" />
+                  <TilePane id="mediatilePane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" orientation="VERTICAL" />
                </content>
             </ScrollPane>
             <Separator prefWidth="200.0" />
-            <Button mnemonicParsing="false" text="Button" />
+            <Button id="startStopBtn" disable="true" mnemonicParsing="false" text="start" />
             <HBox prefHeight="100.0" prefWidth="200.0" spacing="16.0">
                <children>
-                  <ProgressBar maxWidth="1.7976931348623157E308" prefWidth="200.0" progress="0.0" HBox.hgrow="ALWAYS" />
-                  <ProgressIndicator progress="0.0" />
+                  <ProgressBar id="progressBar" maxWidth="1.7976931348623157E308" prefWidth="200.0" progress="0.0" HBox.hgrow="ALWAYS" />
+                  <ProgressIndicator id="ProgressIndicator" progress="0.0" />
                </children>
             </HBox>
          </children>
