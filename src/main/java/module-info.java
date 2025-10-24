@@ -4,8 +4,10 @@ module PhotoProcessor.main {
     requires javafx.graphics;
     requires com.jthemedetector;
     requires atlantafx.base;
+    requires java.desktop;
 
     opens com.mcldev.ui;
     exports com.mcldev;
     opens com.mcldev.ui.screens;
+    opens com.mcldev.ui.util;
 }
