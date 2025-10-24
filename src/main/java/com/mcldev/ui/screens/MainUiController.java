@@ -1,4 +1,4 @@
-package com.mcldev.ui;
+package com.mcldev.ui.screens;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;

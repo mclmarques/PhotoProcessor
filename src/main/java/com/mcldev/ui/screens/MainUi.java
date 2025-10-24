@@ -1,4 +1,4 @@
-package com.mcldev.ui;
+package com.mcldev.ui.screens;
 
 import atlantafx.base.theme.PrimerDark;
 import atlantafx.base.theme.PrimerLight;
@@ -10,11 +10,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-/*
-TODO:
-- Fix warning regarding  SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
 
- */
 public class MainUi extends Application {
     @Override
     public void start(Stage stage) throws IOException {

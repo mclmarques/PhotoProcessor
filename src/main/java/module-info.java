@@ -7,4 +7,5 @@ module PhotoProcessor.main {
 
     opens com.mcldev.ui;
     exports com.mcldev;
+    opens com.mcldev.ui.screens;
 }

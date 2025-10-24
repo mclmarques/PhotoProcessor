@@ -1,6 +1,6 @@
 package com.mcldev;
 
-import com.mcldev.ui.MainUi;
+import com.mcldev.ui.screens.MainUi;
 import javafx.application.Application;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
