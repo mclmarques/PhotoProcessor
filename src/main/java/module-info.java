@@ -5,6 +5,7 @@ module PhotoProcessor.main {
     requires com.jthemedetector;
     requires atlantafx.base;
     requires java.desktop;
+    requires com.github.oshi;
 
     opens com.mcldev.ui;
     exports com.mcldev;

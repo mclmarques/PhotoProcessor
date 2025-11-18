@@ -2,12 +2,16 @@ package com.mcldev;
 
 import com.mcldev.ui.screens.MainUi;
 import javafx.application.Application;
+import oshi.SystemInfo;
+import oshi.hardware.HardwareAbstractionLayer;
+
 import javax.swing.JOptionPane;
 import javax.swing.UIManager;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
+    private static final long ONE_GB = 1024L * 1024L * 1024L;
 
     public static void main(String[] args) {
         if(startup()) {
@@ -42,8 +46,45 @@ public class Main {
     }
 
     private static boolean startup() {
-        //TODO: implement startup mehtod
-        return true;
+        System.out.println("--- Checking System Requirements ---");
+
+        // Initialize OSHI
+        SystemInfo si = new SystemInfo();
+        HardwareAbstractionLayer hardware = si.getHardware();
+
+        // --- 1. Check CPU Threads ---
+        // Requirements: At least 8 threads
+        int logicalCores = hardware.getProcessor().getLogicalProcessorCount();
+        boolean cpuPass = logicalCores >= 8;
+
+        if (cpuPass) {
+            System.out.println("[OK] CPU Threads: " + logicalCores + " (Required: 8)");
+        } else {
+            System.err.println("[FAIL] CPU Threads: " + logicalCores + " (Required: 8)");
+        }
+
+        // --- 2. Check Memory ---
+        // Requirements: 12GB Total OR 8GB Free
+        long totalMemory = hardware.getMemory().getTotal();
+        long availableMemory = hardware.getMemory().getAvailable();
+
+        boolean totalRamPass = totalMemory >= (12 * ONE_GB);
+        boolean freeRamPass = availableMemory >= (8 * ONE_GB);
+
+        // The condition is OR: either one is sufficient
+        boolean memoryPass = totalRamPass || freeRamPass;
+
+        if (memoryPass) {
+            System.out.printf("[OK] Memory Check Passed. (Total: %.2f GB, Free: %.2f GB)%n",
+                    (double)totalMemory / ONE_GB, (double)availableMemory / ONE_GB);
+        } else {
+            System.err.println("[FAIL] Memory Insufficient.");
+            System.err.printf("   - Total: %.2f GB (Required: 12 GB)%n", (double)totalMemory / ONE_GB);
+            System.err.printf("   - Free:  %.2f GB (Required: 8 GB)%n", (double)availableMemory / ONE_GB);
+        }
+
+        // Final Result
+        return cpuPass && memoryPass;
     }
 
 }
