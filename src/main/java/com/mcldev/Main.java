@@ -46,45 +46,44 @@ public class Main {
     }
 
     private static boolean startup() {
-        System.out.println("--- Checking System Requirements ---");
+        final long ONE_GB = 1024L * 1024L * 1024L;
 
-        // Initialize OSHI
-        SystemInfo si = new SystemInfo();
-        HardwareAbstractionLayer hardware = si.getHardware();
+        System.out.println("--- System check ---");
+        SystemInfo systemInfo = new SystemInfo();
+        HardwareAbstractionLayer hal = systemInfo.getHardware();
 
-        // --- 1. Check CPU Threads ---
-        // Requirements: At least 8 threads
-        int logicalCores = hardware.getProcessor().getLogicalProcessorCount();
-        boolean cpuPass = logicalCores >= 8;
+        // check thread count
+        int threadCount = hal.getProcessor().getLogicalProcessorCount();
+        System.out.println("Hilos de CPU detectados: " + threadCount);
 
-        if (cpuPass) {
-            System.out.println("[OK] CPU Threads: " + logicalCores + " (Required: 8)");
-        } else {
-            System.err.println("[FAIL] CPU Threads: " + logicalCores + " (Required: 8)");
+        if (threadCount < 8) {
+            System.err.println("ERROR: Se requieren al menos 8 hilos de CPU.");
+            return false;
         }
 
-        // --- 2. Check Memory ---
-        // Requirements: 12GB Total OR 8GB Free
-        long totalMemory = hardware.getMemory().getTotal();
-        long availableMemory = hardware.getMemory().getAvailable();
+        // Check memory requirements
+        long availableMemory = hal.getMemory().getAvailable();
+        long totalMemory = hal.getMemory().getTotal();
 
-        boolean totalRamPass = totalMemory >= (12 * ONE_GB);
-        boolean freeRamPass = availableMemory >= (8 * ONE_GB);
+        // Convertimos a GB solo para mostrar en el log (opcional, ayuda a leer)
+        System.out.println("Memoria Disponible: " + (availableMemory / ONE_GB) + " GB");
+        System.out.println("Memoria Total: " + (totalMemory / ONE_GB) + " GB");
 
-        // The condition is OR: either one is sufficient
-        boolean memoryPass = totalRamPass || freeRamPass;
+        // Lógica:
+        // Opción A: Tenemos al menos 8 GB libres AHORA MISMO.
+        boolean hasEnoughFreeMemory = availableMemory >= (8 * ONE_GB);
 
-        if (memoryPass) {
-            System.out.printf("[OK] Memory Check Passed. (Total: %.2f GB, Free: %.2f GB)%n",
-                    (double)totalMemory / ONE_GB, (double)availableMemory / ONE_GB);
-        } else {
-            System.err.println("[FAIL] Memory Insufficient.");
-            System.err.printf("   - Total: %.2f GB (Required: 12 GB)%n", (double)totalMemory / ONE_GB);
-            System.err.printf("   - Free:  %.2f GB (Required: 8 GB)%n", (double)availableMemory / ONE_GB);
+        // Opción B: La máquina es potente (12 GB o más en total), aunque esté ocupada ahora.
+        boolean hasEnoughTotalMemory = totalMemory >= (12 * ONE_GB);
+
+        // Si NO se cumple ni A ni B, fallamos.
+        if (!(hasEnoughFreeMemory || hasEnoughTotalMemory)) {
+            System.err.println("ERROR: Memoria insuficiente. Se requieren 8GB libres o 12GB totales.");
+            return false;
         }
 
-        // Final Result
-        return cpuPass && memoryPass;
+        System.out.println("--- Checks pass. Starting! ---");
+        return true;
     }
 
 }
