@@ -12,7 +12,6 @@ import javax.swing.UIManager;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     private static final long ONE_GB = 1024L * 1024L * 1024L;
-
     public static void main(String[] args) {
         if(startup()) {
             Application.launch(MainUi.class, args);
@@ -24,8 +23,8 @@ public class Main {
                 System.err.println("[ERROR] Not possible to apply native UX. Reverting to legacy styling");
             }
 
-            String title = "Startup faulT";
-            String message = "This system doesn't meet the minimum requirements to run the app. Proceeding can elad into unexpected behaviour (crashing or not behaving as it should)\n" +
+            String title = "Startup fault";
+            String message = "This system doesn't meet the minimum requirements to run the app. Proceeding can lead into unexpected behaviour (crashing or not behaving as it should)\n" +
                     "Do you with to open the app anyways(not recommended)?";
 
             int response = JOptionPane.showConfirmDialog(
