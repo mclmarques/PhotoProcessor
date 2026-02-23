@@ -11,7 +11,6 @@ import javax.swing.UIManager;
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    private static final long ONE_GB = 1024L * 1024L * 1024L;
     public static void main(String[] args) {
         if(startup()) {
             Application.launch(MainUi.class, args);
@@ -37,7 +36,6 @@ public class Main {
 
             if (response == JOptionPane.NO_OPTION || response == JOptionPane.CLOSED_OPTION) {
                 System.err.println("[ERROR] Exiting as the minimum requirements are not met!");
-                return;
             } else {
                 Application.launch(MainUi.class, args);
             }
@@ -65,19 +63,17 @@ public class Main {
         long totalMemory = hal.getMemory().getTotal();
 
         // Convertimos a GB solo para mostrar en el log (opcional, ayuda a leer)
-        System.out.println("Memoria Disponible: " + (availableMemory / ONE_GB) + " GB");
-        System.out.println("Memoria Total: " + (totalMemory / ONE_GB) + " GB");
+        System.out.println("Available memory: " + (availableMemory / ONE_GB) + " GB");
+        System.out.println("Total memory: " + (totalMemory / ONE_GB) + " GB");
 
-        // Lógica:
         // Opción A: Tenemos al menos 8 GB libres AHORA MISMO.
         boolean hasEnoughFreeMemory = availableMemory >= (8 * ONE_GB);
-
         // Opción B: La máquina es potente (12 GB o más en total), aunque esté ocupada ahora.
         boolean hasEnoughTotalMemory = totalMemory >= (12 * ONE_GB);
 
         // Si NO se cumple ni A ni B, fallamos.
         if (!(hasEnoughFreeMemory || hasEnoughTotalMemory)) {
-            System.err.println("ERROR: Memoria insuficiente. Se requieren 8GB libres o 12GB totales.");
+            System.err.println("ERROR: insuficient memory (RAM). You need to have at least 8 GB free or 12 GB installed.");
             return false;
         }
 

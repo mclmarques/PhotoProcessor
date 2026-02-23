@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<DialogPane prefHeight="497.0" prefWidth="782.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<DialogPane prefHeight="497.0" prefWidth="782.0" xmlns="http://javafx.com/javafx/21">
    <header>
       <Label id="errIMmportingMediaLabel" text="Error importing media" />
    </header>
@@ -19,25 +19,19 @@
       <ImageView id="iconImageView" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
    </graphic>
    <content>
-      <SplitPane id="errMediaSplitPane" dividerPositions="0.5" prefHeight="160.0" prefWidth="200.0">
-        <items>
-            <ImageView id="errImageView" pickOnBounds="true" preserveRatio="true" />
-            <VBox id="detailsErrVBox" prefHeight="200.0" prefWidth="100.0" spacing="8.0">
-               <children>
-                  <TextArea id="errDescriptionTextArea" prefHeight="200.0" prefWidth="200.0" />
-                  <HBox prefHeight="100.0" prefWidth="200.0">
-                     <children>
-                        <Button id="ignoreBtn" mnemonicParsing="false" text="Ignore" />
-                        <Button id="retryBtn" mnemonicParsing="false" text="Retry" />
-                     </children>
-                  </HBox>
-                  <CheckBox id="applyToAllCheckBox" mnemonicParsing="false" text="Apply to all" />
-               </children>
-            </VBox>
-        </items>
-         <opaqueInsets>
-            <Insets top="8.0" />
-         </opaqueInsets>
-      </SplitPane>
+       <SplitPane id="errMediaSplitPane" dividerPositions="0.5" prefHeight="160.0" prefWidth="200.0">
+           <opaqueInsets>
+               <Insets top="8.0"/>
+           </opaqueInsets>
+           <ImageView id="errImageView" pickOnBounds="true" preserveRatio="true"/>
+           <VBox id="detailsErrVBox" prefHeight="200.0" prefWidth="100.0" spacing="8.0">
+               <TextArea id="errDescriptionTextArea" prefHeight="200.0" prefWidth="200.0"/>
+               <HBox prefHeight="100.0" prefWidth="200.0">
+                   <Button id="ignoreBtn" mnemonicParsing="false" text="Ignore"/>
+                   <Button id="retryBtn" mnemonicParsing="false" text="Retry"/>
+               </HBox>
+               <CheckBox id="applyToAllCheckBox" mnemonicParsing="false" text="Apply to all"/>
+           </VBox>
+       </SplitPane>
    </content>
 </DialogPane>

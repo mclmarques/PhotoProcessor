@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<DialogPane prefHeight="442.0" prefWidth="726.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<DialogPane prefHeight="442.0" prefWidth="726.0" xmlns="http://javafx.com/javafx/21">
    <header>
       <Label id="scriptManagementLabel" alignment="CENTER" text="Script management" textAlignment="CENTER" />
    </header>
@@ -21,29 +21,22 @@
    </graphic>
    <content>
       <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
-         <children>
-            <TextField id="serachTextField" promptText="Search...">
-               <VBox.margin>
-                  <Insets bottom="8.0" />
-               </VBox.margin>
-            </TextField>
-            <SplitPane dividerPositions="0.5" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS">
-               <items>
-                  <ListView id="scriptsListView" />
-                  <VBox id="actionVbox" spacing="8.0">
-                     <children>
-                        <TextArea prefHeight="200.0" prefWidth="200.0" />
-                        <HBox id="buttonsHBox" alignment="CENTER" spacing="16.0" VBox.vgrow="ALWAYS">
-                           <children>
-                              <Button id="removeBtn" mnemonicParsing="false" text="Remove" />
-                              <Button id="saveBtn" mnemonicParsing="false" text="Save" />
-                           </children>
-                        </HBox>
-                     </children>
-                  </VBox>
-               </items>
-            </SplitPane>
-         </children>
+         <TextField id="serachTextField" promptText="Search...">
+            <VBox.margin>
+               <Insets bottom="8.0"/>
+            </VBox.margin>
+         </TextField>
+         <SplitPane dividerPositions="0.5" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308"
+                    VBox.vgrow="ALWAYS">
+            <ListView id="scriptsListView"/>
+            <VBox id="actionVbox" spacing="8.0">
+               <TextArea prefHeight="200.0" prefWidth="200.0"/>
+               <HBox id="buttonsHBox" alignment="CENTER" spacing="16.0" VBox.vgrow="ALWAYS">
+                  <Button id="removeBtn" mnemonicParsing="false" text="Remove"/>
+                  <Button id="saveBtn" mnemonicParsing="false" text="Save"/>
+               </HBox>
+            </VBox>
+         </SplitPane>
       </VBox>
    </content>
    <padding>

@@ -7,7 +7,6 @@ module PhotoProcessor.main {
     requires java.desktop;
     requires com.github.oshi;
 
-    opens com.mcldev.ui;
     exports com.mcldev;
     opens com.mcldev.ui.screens;
     opens com.mcldev.ui.util;
