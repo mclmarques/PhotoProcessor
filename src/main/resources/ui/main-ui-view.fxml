@@ -1,16 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.mcldev.ui.MainUiController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
-
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+<SplitPane dividerPositions="0.5" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
+           prefHeight="624.0" prefWidth="1052.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.mcldev.ui.screens.MainUiController">
+   <VBox id="leftPane" style="-fx-background-color: -color-bg-default;" prefHeight="621.0" prefWidth="522.0"
+         spacing="16.0">
+      <padding>
+         <Insets bottom="8.0" left="8.0" right="8.0" top="8.0"/>
+      </padding>
+      <HBox fx:id="topMenuHBox" maxWidth="1.7976931348623157E308" prefHeight="7.0" prefWidth="506.0" spacing="8.0">
+         <VBox.margin>
+            <Insets/>
+         </VBox.margin>
+         <ComboBox fx:id="ScriptsComboBox" maxWidth="1.7976931348623157E308" prefWidth="150.0"
+                   promptText="Script list" HBox.hgrow="ALWAYS">
+            <HBox.margin>
+               <Insets/>
+            </HBox.margin>
+         </ComboBox>
+         <Button fx:id="addScriptBtn" mnemonicParsing="false" onAction="#handleAddScriptBtn" text="Add"/>
+         <Button fx:id="manageScriptsBtn" mnemonicParsing="false" text="Manage"/>
+      </HBox>
+      <HBox fx:id="descriptionFaultHBox" prefHeight="210.0" prefWidth="506.0" spacing="8.0">
+         <TextArea fx:id="scriptDescriptionTextArea" prefHeight="210.0" prefWidth="281.0"/>
+         <VBox fx:id="buttonsVbox" alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="210.0"
+               prefWidth="216.0" spacing="16.0" HBox.hgrow="ALWAYS">
+            <Button fx:id="loadImageBtn" onAction="#handleLoadImageBtn" maxWidth="1.7976931348623157E308"
+                    mnemonicParsing="false" text="Load Image" VBox.vgrow="ALWAYS"/>
+            <Button fx:id="outputFolderBtn" onAction="#handleOutputFolderBtn" maxWidth="1.7976931348623157E308"
+                    mnemonicParsing="false" text="Output folder" VBox.vgrow="ALWAYS"/>
+            <Button fx:id="faultFolderBtn" disable="true" onAction="#handleFaultFolderBtn" maxWidth="1.7976931348623157E308"
+                    mnemonicParsing="false" text="Fault folder" VBox.vgrow="ALWAYS"/>
+         </VBox>
+      </HBox>
+      <Separator prefWidth="200.0"/>
+      <HBox fx:id="systemHbox" maxWidth="1.7976931348623157E308" prefHeight="210.0" prefWidth="506.0" spacing="8.0"
+            VBox.vgrow="ALWAYS">
+         <TextArea fx:id="SystemDescriptionTextArea" prefHeight="210.0" prefWidth="281.0"/>
+         <VBox fx:id="SystemButtonsVBox" alignment="TOP_CENTER" maxWidth="1.7976931348623157E308"
+               prefHeight="210.0" prefWidth="216.0" spacing="16.0" HBox.hgrow="ALWAYS">
+            <Button fx:id="themeBtn" onAction="#handleThemeBtn" maxWidth="1.7976931348623157E308"
+                    mnemonicParsing="false" text="Change Theme" VBox.vgrow="ALWAYS"/>
+            <Button fx:id="settingsBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    text="Settings" VBox.vgrow="ALWAYS"/>
+         </VBox>
+      </HBox>
+   </VBox>
+   <VBox fx:id="rightPane" style="-fx-background-color: -color-bg-default;" alignment="TOP_CENTER" prefHeight="621.0"
+         prefWidth="521.0" spacing="16.0">
+      <padding>
+         <Insets bottom="8.0" left="8.0" right="8.0" top="8.0"/>
+      </padding>
+      <ScrollPane fx:id="mediaScrollPane" prefHeight="569.0" prefWidth="522.0" VBox.vgrow="ALWAYS">
+         <TilePane fx:id="mediaTilePane" style="-fx-background-color: -color-bg-default;"
+                   maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" orientation="VERTICAL"/>
+      </ScrollPane>
+      <Separator prefWidth="200.0"/>
+      <Button fx:id="startStopBtn" disable="true" mnemonicParsing="false" text="start" onAction="#handleStartBtn"/>
+      <HBox prefHeight="100.0" prefWidth="200.0" spacing="16.0">
+         <ProgressBar fx:id="progressBar" maxWidth="1.7976931348623157E308" prefWidth="200.0" progress="0.0"
+                      HBox.hgrow="ALWAYS"/>
+         <ProgressIndicator fx:id="ProgressIndicator" progress="0.0"/>
+      </HBox>
+   </VBox>
+</SplitPane>
